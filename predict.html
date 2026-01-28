@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Flower Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .btn-predict {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-predict:hover {
+            background: #45a049;
+        }
+
+        .examples {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn-example {
+            margin: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 30px;
+        }
+
+        .prediction-card {
+            background: #eef6ff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .prediction-main {
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>🌸 Iris Flower Species Predictor</h1>
+    <p class="subtitle">Enter flower measurements to predict the species</p>
+
+    <form id="predictionForm">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="sepal_length">Sepal Length (cm)</label>
+                <input type="number" id="sepal_length" step="0.1" min="0" required placeholder="e.g., 5.1">
+                <span class="hint">Typical range: 4.3 - 7.9</span>
+            </div>
+
+            <div class="form-group">
+                <label for="sepal_width">Sepal Width (cm)</label>
+                <input type="number" id="sepal_width" step="0.1" min="0" required placeholder="e.g., 3.5">
+                <span class="hint">Typical range: 2.0 - 4.4</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="petal_length">Petal Length (cm)</label>
+                <input type="number" id="petal_length" step="0.1" min="0" required placeholder="e.g., 1.4">
+                <span class="hint">Typical range: 1.0 - 6.9</span>
+            </div>
+
+            <div class="form-group">
+                <label for="petal_width">Petal Width (cm)</label>
+                <input type="number" id="petal_width" step="0.1" min="0" required placeholder="e.g., 0.2">
+                <span class="hint">Typical range: 0.1 - 2.5</span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-predict">Predict Species</button>
+    </form>
+
+    <div class="examples">
+        <h3>Quick Examples</h3>
+        <button class="btn-example" onclick="fillExample(1)">Setosa</button>
+        <button class="btn-example" onclick="fillExample(2)">Versicolor</button>
+        <button class="btn-example" onclick="fillExample(3)">Virginica</button>
+    </div>
+
+    <div id="result" class="result" style="display:none;">
+        <h2>Prediction Result</h2>
+        <div class="prediction-card">
+            <div class="prediction-main">
+                <span class="label">Predicted Species: </span>
+                <span id="predictedClass"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="error" class="error" style="display:none;"></div>
+</div>
+
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+</body>
+</html>
+
